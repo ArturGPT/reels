@@ -143,12 +143,16 @@ def sc_steps(ep, n):
 def sc_result(ep):
     im = BASE.copy(); d = ImageDraw.Draw(im)
     d.text((W / 2, 380), "Раньше", font=fnt("Inter-SemiBold.otf", 60), fill=GREY, anchor="ma")
-    f = fnt("Inter-Black.otf", 130)
+    sz = 130
+    while d.textlength(ep["before"], font=fnt("Inter-Black.otf", sz)) > 960: sz -= 6
+    f = fnt("Inter-Black.otf", sz)
     d.text((W / 2, 470), ep["before"], font=f, fill=RED, anchor="ma")
     tw = d.textlength(ep["before"], font=f)
     d.line(((W - tw) / 2 - 10, 545, (W + tw) / 2 + 10, 545), fill=RED, width=10)
     d.text((W / 2, 760), "С Claude", font=fnt("Inter-SemiBold.otf", 60), fill=GREY, anchor="ma")
-    d.text((W / 2, 850), ep["after"], font=fnt("Inter-Black.otf", 170), fill=LIME, anchor="ma")
+    sz = 170
+    while d.textlength(ep["after"], font=fnt("Inter-Black.otf", sz)) > 980: sz -= 6
+    d.text((W / 2, 850 + (170 - sz) // 2), ep["after"], font=fnt("Inter-Black.otf", sz), fill=LIME, anchor="ma")
     f2, l2 = fit(d, ep["punch"], "Inter-ExtraBold.otf", 920, 330, 72)
     block(d, l2, f2, 1180)
     return im
